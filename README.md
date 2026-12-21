@@ -97,6 +97,92 @@ The application enforces the following business rules:
 4. Skill levels must remain between 1 and 5.
 5. Course capacity must be greater than zero.
 
+## Sprint Planning and Implementation
+
+The Skill Gap and Upskilling Learning Platform was developed incrementally across three sprints. Each sprint focused on specific modules and deliverables to ensure systematic development and testing.
+
+### Sprint 1 – Database Design and Project Setup (Days 1–3)
+
+**Objective:** Establish the database structure and initial project architecture.
+
+**Activities:**
+- Analysed the case study and identified functional requirements.
+- Identified the main entities and their relationships.
+- Designed the Entity Relationship (ER) diagram.
+- Created the SQL Server database `SkillGapUpskillingDB`.
+- Created the eight relational database tables with primary keys, foreign keys, unique constraints, and validation checks.
+- Inserted sample records into the database.
+- Created Python project folders and entity classes.
+
+**Deliverables:**
+- ER diagram.
+- SQL database schema and sample data.
+- Python project structure.
+- Entity classes for all major database entities.
+
+### Sprint 2 – Core Business Logic and Database Integration (Days 4–7)
+
+**Objective:** Implement the application's core functionality and integrate SQL Server with MongoDB.
+
+**Activities:**
+- Implemented database connection utilities using PyODBC.
+- Configured MongoDB connectivity using PyMongo.
+- Created the property reader to load database configuration from the settings file.
+- Implemented the service interface and service implementation.
+- Developed functionality to:
+  - Add and manage roles, skills, and employees.
+  - Define skill requirements for roles.
+  - Maintain employee skill levels.
+  - Add courses and map courses to skills.
+  - Calculate employee skill gaps.
+  - Enrol employees in courses.
+  - Record course completion and update employee skill levels.
+- Implemented business rules for duplicate enrolments, course capacity, waitlisting, and skill-level validation.
+- Implemented MongoDB activity logging for successful business operations.
+- Created custom exception classes.
+
+**Deliverables:**
+- SQL Server and MongoDB integration.
+- DAO and service implementation.
+- Core business functionalities (FR1–FR5).
+- Business rule validation and exception handling.
+- MongoDB activity logging.
+
+### Sprint 3 – Application Integration, Testing and Documentation (Days 8–10)
+
+**Objective:** Integrate all modules into a complete application, validate functionality, and prepare project documentation.
+
+**Activities:**
+- Developed the menu-driven console application in `main_module.py`.
+- Integrated entity, DAO, service, utility, and exception modules.
+- Implemented report generation:
+  - Employee Skill Gap Report.
+  - Course Completion Rate Report.
+  - Most Required Skills Across Roles Report.
+- Implemented MongoDB activity log search by record ID and date range.
+- Implemented activity counts grouped by operation type.
+- Created and executed unit tests using PyTest.
+- Verified database operations and MongoDB activity logs.
+- Tested business rules, validation, and exception handling.
+- Prepared the project README and final presentation.
+
+**Deliverables:**
+- Fully integrated menu-driven Python application.
+- Three SQL-based reports and a database view.
+- MongoDB activity log search and aggregation.
+- Unit testing results: **21 tests passed, 0 failed**.
+- Project documentation and presentation.
+
+### Sprint Summary
+
+| Sprint | Focus Area | Key Outcome |
+|---|---|---|
+| Sprint 1 | Database Design and Project Setup | Database schema, ER diagram, sample data, and entity classes |
+| Sprint 2 | Core Development and Integration | Business logic, SQL Server and MongoDB connectivity, and validation |
+| Sprint 3 | Application Integration and Testing | Console application, reports, unit tests, and documentation |
+
+The three-sprint approach helped develop the platform in a structured manner, progressing from database design to business logic implementation and finally to application integration, testing, and documentation.
+
 ## 6. Project Structure
 
 ```text
